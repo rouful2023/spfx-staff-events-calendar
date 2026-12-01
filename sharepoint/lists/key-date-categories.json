@@ -1,0 +1,214 @@
+{
+  "BaseTemplate": 100,
+  "ContentTypesEnabled": false,
+  "Description": "Category tiles for the Key dates dashboard on the Staff Events page",
+  "EnableAttachments": true,
+  "EnableModeration": false,
+  "EnableVersioning": true,
+  "MajorVersionLimit": 50,
+  "Title": "Key date categories",
+  "fields": [
+    {
+      "InternalName": "Title",
+      "Title": "Title",
+      "Type": "Text",
+      "Required": true,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "KDLabel",
+      "Title": "KDLabel",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "KDHint",
+      "Title": "KDHint",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "KDColor",
+      "Title": "KDColor",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "KDIcon",
+      "Title": "KDIcon",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "KDOrder",
+      "Title": "KDOrder",
+      "Type": "Number",
+      "Required": false
+    }
+  ],
+  "views": [
+    {
+      "Title": "All Items",
+      "DefaultView": true,
+      "RowLimit": 30,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"KDOrder\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "LinkTitle",
+        "KDLabel",
+        "KDHint",
+        "KDColor",
+        "KDIcon",
+        "KDOrder"
+      ],
+      "CustomFormatter": {
+        "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json",
+        "hideColumnHeader": true,
+        "hideSelection": false,
+        "rowFormatter": {
+          "elmType": "div",
+          "style": {
+            "display": "flex",
+            "align-items": "center",
+            "width": "100%",
+            "box-sizing": "border-box",
+            "margin": "4px 0",
+            "padding": "10px 12px",
+            "border-radius": "12px",
+            "background-color": "#ffffff",
+            "border": "1px solid #edebe9",
+            "border-left": "='6px solid ' + [$KDColor]",
+            "box-shadow": "0 1px 3px rgba(0,0,0,.06)",
+            "cursor": "pointer"
+          },
+          "children": [
+            {
+              "elmType": "div",
+              "style": {
+                "width": "36px",
+                "height": "36px",
+                "border-radius": "50%",
+                "display": "flex",
+                "align-items": "center",
+                "justify-content": "center",
+                "flex-shrink": "0",
+                "background-color": "[$KDColor]",
+                "color": "#ffffff",
+                "margin-right": "12px"
+              },
+              "children": [
+                {
+                  "elmType": "span",
+                  "attributes": {
+                    "iconName": "[$KDIcon]"
+                  },
+                  "style": {
+                    "font-size": "16px"
+                  }
+                }
+              ]
+            },
+            {
+              "elmType": "div",
+              "style": {
+                "min-width": "0"
+              },
+              "children": [
+                {
+                  "elmType": "div",
+                  "style": {
+                    "font-size": "14px",
+                    "font-weight": "600",
+                    "color": "#201f1e"
+                  },
+                  "txtContent": "[$KDLabel]"
+                },
+                {
+                  "elmType": "div",
+                  "style": {
+                    "font-size": "11.5px",
+                    "color": "#605e5c",
+                    "margin-top": "2px",
+                    "white-space": "nowrap",
+                    "overflow": "hidden",
+                    "text-overflow": "ellipsis"
+                  },
+                  "txtContent": "[$KDHint]"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "Title": "Academic and key dates",
+      "KDLabel": "Academic & key dates",
+      "KDHint": "Census, teaching starts, enrolment, grades",
+      "KDColor": "#0F548C",
+      "KDIcon": "Education",
+      "KDOrder": 1
+    },
+    {
+      "Title": "Student events",
+      "KDLabel": "Student events",
+      "KDHint": "Open days, graduations, orientation",
+      "KDColor": "#0E7C86",
+      "KDIcon": "People",
+      "KDOrder": 2
+    },
+    {
+      "Title": "Public holidays",
+      "KDLabel": "Public holidays",
+      "KDHint": "NT and national public holidays",
+      "KDColor": "#C4314B",
+      "KDIcon": "Balloons",
+      "KDOrder": 3
+    },
+    {
+      "Title": "Community and external",
+      "KDLabel": "Community & school dates",
+      "KDHint": "NT school terms, community events",
+      "KDColor": "#1E7B34",
+      "KDIcon": "World",
+      "KDOrder": 4
+    },
+    {
+      "Title": "Staff events and meetings",
+      "KDLabel": "Staff events & meetings",
+      "KDHint": "Team meetings, staff gatherings",
+      "KDColor": "#6B2C91",
+      "KDIcon": "Group",
+      "KDOrder": 5
+    },
+    {
+      "Title": "Professional development",
+      "KDLabel": "Professional development",
+      "KDHint": "Training and workshops",
+      "KDColor": "#B35C00",
+      "KDIcon": "Lightbulb",
+      "KDOrder": 6
+    },
+    {
+      "Title": "Social and wellbeing",
+      "KDLabel": "Social & wellbeing",
+      "KDHint": "Wellbeing, social and cultural events",
+      "KDColor": "#C239B3",
+      "KDIcon": "Heart",
+      "KDOrder": 7
+    },
+    {
+      "Title": "Operational",
+      "KDLabel": "Operational",
+      "KDHint": "Shutdowns, maintenance, system changes",
+      "KDColor": "#5C5A58",
+      "KDIcon": "Settings",
+      "KDOrder": 8
+    }
+  ]
+}

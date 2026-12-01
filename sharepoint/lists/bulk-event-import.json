@@ -1,0 +1,199 @@
+{
+  "BaseTemplate": 100,
+  "ContentTypesEnabled": false,
+  "Description": "Paste several events at once from Excel (Edit in grid view). Each row becomes a pending event in the Staff Events Calendar for a reviewer to approve.",
+  "EnableAttachments": true,
+  "EnableModeration": false,
+  "EnableVersioning": true,
+  "MajorVersionLimit": 50,
+  "Title": "Bulk Event Import",
+  "fields": [
+    {
+      "InternalName": "Title",
+      "Title": "Event name",
+      "Type": "Text",
+      "Required": true,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "StartDateTime",
+      "Title": "Start",
+      "Type": "DateTime",
+      "Required": true
+    },
+    {
+      "InternalName": "EndDateTime",
+      "Title": "End",
+      "Type": "DateTime",
+      "Required": false
+    },
+    {
+      "InternalName": "AllDay",
+      "Title": "All day",
+      "Type": "Boolean",
+      "Required": false,
+      "DefaultValue": "0"
+    },
+    {
+      "InternalName": "EvLocation",
+      "Title": "Location",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvCategory",
+      "Title": "Category",
+      "Type": "Choice",
+      "Required": false,
+      "Choices": [
+        "Academic and key dates",
+        "Student events",
+        "Staff events and meetings",
+        "Professional development",
+        "Social and wellbeing",
+        "Operational",
+        "Community and external"
+      ]
+    },
+    {
+      "InternalName": "EvFormat",
+      "Title": "Format",
+      "Type": "Choice",
+      "Required": false,
+      "Choices": [
+        "In person",
+        "Online",
+        "Hybrid"
+      ]
+    },
+    {
+      "InternalName": "EvCampus",
+      "Title": "Campus",
+      "Type": "Choice",
+      "Required": false,
+      "Choices": [
+        "Casuarina",
+        "Waterfront",
+        "Alice Springs",
+        "Palmerston",
+        "Katherine",
+        "Sydney",
+        "Melbourne",
+        "Online",
+        "All campuses"
+      ]
+    },
+    {
+      "InternalName": "EvAudience",
+      "Title": "Audience",
+      "Type": "Text",
+      "Required": false,
+      "Description": "Separate with ; e.g. All staff; Students",
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvUnit",
+      "Title": "Organising unit",
+      "Type": "Choice",
+      "Required": false,
+      "Choices": [
+        "Academic administration",
+        "Careers and employability",
+        "Communications",
+        "Human resources",
+        "Information technology",
+        "Facilities",
+        "Faculty of Science and Technology",
+        "VET trades",
+        "Marketing and engagement"
+      ]
+    },
+    {
+      "InternalName": "EvDescription",
+      "Title": "Description",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvRegister",
+      "Title": "Registration link",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvMore",
+      "Title": "More info link",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "ImportStatus",
+      "Title": "Import status",
+      "Type": "Choice",
+      "Required": false,
+      "Choices": [
+        "New",
+        "Imported",
+        "Error"
+      ],
+      "DefaultValue": "New"
+    },
+    {
+      "InternalName": "ImportedEventId",
+      "Title": "Calendar event ID",
+      "Type": "Number",
+      "Required": false
+    },
+    {
+      "InternalName": "ImportMessage",
+      "Title": "Import message",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    }
+  ],
+  "views": [
+    {
+      "Title": "Import sheet",
+      "DefaultView": true,
+      "RowLimit": 100,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"ID\" /></OrderBy><Where><Neq><FieldRef Name=\"ImportStatus\" /><Value Type=\"Text\">Imported</Value></Neq></Where>",
+      "ViewFields": [
+        "LinkTitle",
+        "StartDateTime",
+        "EndDateTime",
+        "AllDay",
+        "EvLocation",
+        "EvCategory",
+        "EvFormat",
+        "EvCampus",
+        "EvAudience",
+        "EvUnit",
+        "EvDescription",
+        "EvRegister",
+        "EvMore",
+        "ImportStatus",
+        "ImportMessage"
+      ]
+    },
+    {
+      "Title": "Import history",
+      "DefaultView": false,
+      "RowLimit": 100,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"ID\" Ascending=\"FALSE\" /></OrderBy>",
+      "ViewFields": [
+        "LinkTitle",
+        "StartDateTime",
+        "EvCategory",
+        "ImportStatus",
+        "ImportedEventId",
+        "ImportMessage",
+        "Author",
+        "Created"
+      ]
+    }
+  ]
+}

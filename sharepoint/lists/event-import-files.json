@@ -1,0 +1,39 @@
+{
+  "BaseTemplate": 101,
+  "ContentTypesEnabled": false,
+  "Description": "Upload a filled-in Bulk event import template here. Each row becomes a pending event in the Staff Events Calendar.",
+  "EnableAttachments": false,
+  "EnableModeration": false,
+  "EnableVersioning": true,
+  "MajorVersionLimit": 500,
+  "Title": "Event Import Files",
+  "fields": [
+    {
+      "InternalName": "Title",
+      "Title": "Title",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "_ExtendedDescription",
+      "Title": "Description",
+      "Type": "Note",
+      "Required": false
+    }
+  ],
+  "views": [
+    {
+      "Title": "All Documents",
+      "DefaultView": true,
+      "RowLimit": 30,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"FileLeafRef\" /></OrderBy>",
+      "ViewFields": [
+        "DocIcon",
+        "LinkFilename",
+        "Modified",
+        "Editor"
+      ]
+    }
+  ]
+}

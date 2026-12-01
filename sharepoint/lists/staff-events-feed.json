@@ -1,0 +1,1081 @@
+{
+  "BaseTemplate": 100,
+  "ContentTypesEnabled": false,
+  "Description": "Read-only copy of approved events for the Staff Events page card view. Updated automatically by Power Automate - do not edit.",
+  "EnableAttachments": true,
+  "EnableModeration": false,
+  "EnableVersioning": true,
+  "MajorVersionLimit": 50,
+  "Title": "Staff Events Feed",
+  "fields": [
+    {
+      "InternalName": "Title",
+      "Title": "Title",
+      "Type": "Text",
+      "Required": true,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvStart",
+      "Title": "Start",
+      "Type": "DateTime",
+      "Required": false
+    },
+    {
+      "InternalName": "EvEnd",
+      "Title": "End",
+      "Type": "DateTime",
+      "Required": false
+    },
+    {
+      "InternalName": "EvLocation",
+      "Title": "Location",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvCategory",
+      "Title": "Category",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvFormat",
+      "Title": "Format",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvCampus",
+      "Title": "Campus",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvAudience",
+      "Title": "Audience",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvOrganiser",
+      "Title": "Organiser",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvUnit",
+      "Title": "Organising unit",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvCost",
+      "Title": "Cost",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "EvAccess",
+      "Title": "Accessibility",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvSummary",
+      "Title": "Summary",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvImage",
+      "Title": "Image URL",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvRegister",
+      "Title": "Registration link",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvJoin",
+      "Title": "Online meeting link",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvMore",
+      "Title": "More information",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "EvLink",
+      "Title": "Event link",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "SourceId",
+      "Title": "Source ID",
+      "Type": "Number",
+      "Required": false
+    },
+    {
+      "InternalName": "QuickView",
+      "Title": "Event type",
+      "Type": "Calculated",
+      "Required": false,
+      "Formula": "=IF(Category=\"Public holidays\",\"Public holidays\",IF(OR(Category=\"Academic and key dates\",Category=\"Student events\"),\"Student key dates\",IF(Category=\"Community and external\",\"Community and school dates\",IF(OR(Category=\"Staff events and meetings\",Category=\"Professional development\",Category=\"Social and wellbeing\"),\"Staff events\",\"Operational\"))))",
+      "OutputType": 2,
+      "CustomFormatter": {
+        "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+        "elmType": "div",
+        "style": {
+          "display": "flex",
+          "align-items": "center",
+          "height": "100%"
+        },
+        "children": [
+          {
+            "elmType": "span",
+            "style": {
+              "padding": "3px 10px",
+              "border-radius": "12px",
+              "font-size": "12px",
+              "font-weight": "600",
+              "white-space": "nowrap",
+              "background-color": "=if([$QuickView] == 'Public holidays', '#FDE7E9', if([$QuickView] == 'Student key dates', '#E5F1FB', if([$QuickView] == 'Community and school dates', '#E8F5E9', if([$QuickView] == 'Staff events', '#F3E8FA', if([$QuickView] == 'Operational', '#F3F2F1', '#F3F2F1')))))",
+              "color": "=if([$QuickView] == 'Public holidays', '#A4262C', if([$QuickView] == 'Student key dates', '#0F548C', if([$QuickView] == 'Community and school dates', '#1E6B2B', if([$QuickView] == 'Staff events', '#6B2C91', if([$QuickView] == 'Operational', '#484644', '#484644')))))"
+            },
+            "txtContent": "[$QuickView]"
+          }
+        ]
+      }
+    },
+    {
+      "InternalName": "EvWhen",
+      "Title": "When",
+      "Type": "Calculated",
+      "Required": false,
+      "Formula": "=IF(AND(ROUND(MOD(Start,1)*1440,0)=570,ROUND(MOD(End,1)*1440,0)=569),IF(INT(Start)=INT(End-0.5),TEXT(Start,\"ddd d mmm yyyy\"),TEXT(Start,\"ddd d mmm\")&\" to \"&TEXT(End-0.5,\"ddd d mmm yyyy\")),TEXT(Start,\"ddd d mmm yyyy, h:mm AM/PM\"))",
+      "OutputType": 2,
+      "CustomFormatter": {
+        "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+        "elmType": "div",
+        "style": {
+          "font-weight": "600",
+          "white-space": "normal"
+        },
+        "txtContent": "@currentField"
+      }
+    },
+    {
+      "InternalName": "EvMon",
+      "Title": "EvMon",
+      "Type": "Calculated",
+      "Required": false,
+      "Formula": "=UPPER(TEXT(Start,\"mmm\"))",
+      "OutputType": 2
+    },
+    {
+      "InternalName": "EvDay",
+      "Title": "EvDay",
+      "Type": "Calculated",
+      "Required": false,
+      "Formula": "=TEXT(Start,\"d\")",
+      "OutputType": 2
+    },
+    {
+      "InternalName": "EvDow",
+      "Title": "EvDow",
+      "Type": "Calculated",
+      "Required": false,
+      "Formula": "=UPPER(TEXT(Start,\"ddd\"))",
+      "OutputType": 2
+    }
+  ],
+  "views": [
+    {
+      "Title": "All Items",
+      "DefaultView": true,
+      "RowLimit": 30,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"ID\" /></OrderBy>",
+      "ViewFields": [
+        "LinkTitle"
+      ]
+    },
+    {
+      "Title": "Event cards",
+      "DefaultView": false,
+      "ViewType2": "TILES",
+      "RowLimit": 30,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy><Where><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq></Where>",
+      "ViewFields": [
+        "LinkTitle",
+        "EvStart",
+        "EvLocation",
+        "EvCategory",
+        "EvImage",
+        "EvEnd",
+        "EvFormat",
+        "EvCampus",
+        "EvAudience",
+        "EvOrganiser",
+        "EvUnit",
+        "EvCost",
+        "EvAccess",
+        "EvSummary",
+        "EvRegister",
+        "EvJoin",
+        "EvMore",
+        "EvLink",
+        "EvStart",
+        "EvEnd",
+        "EvLocation",
+        "EvCategory",
+        "EvImage",
+        "EvFormat",
+        "EvCampus",
+        "EvAudience",
+        "EvOrganiser",
+        "EvUnit",
+        "EvCost",
+        "EvAccess",
+        "EvSummary",
+        "EvRegister",
+        "EvJoin",
+        "EvMore",
+        "EvLink"
+      ],
+      "CustomFormatter": {
+        "tileProps": {
+          "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+          "height": 300,
+          "width": 250,
+          "hideSelection": true,
+          "fillHorizontally": true,
+          "formatter": {
+            "elmType": "div",
+            "style": {
+              "width": "100%",
+              "height": "100%",
+              "display": "flex",
+              "flex-direction": "column",
+              "border-radius": "6px",
+              "overflow": "hidden",
+              "box-shadow": "0 1.6px 3.6px rgba(0,0,0,0.13), 0 0.3px 0.9px rgba(0,0,0,0.11)",
+              "background-color": "#ffffff",
+              "box-sizing": "border-box"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "style": {
+                  "width": "100%",
+                  "height": "100%",
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "cursor": "pointer"
+                },
+                "customCardProps": {
+                  "openOnEvent": "hover",
+                  "directionalHint": "rightTopEdge",
+                  "isBeakVisible": true,
+                  "formatter": {
+                    "elmType": "div",
+                    "style": {
+                      "padding": "16px",
+                      "width": "340px",
+                      "box-sizing": "border-box",
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "align-items": "stretch"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "txtContent": "[$EvCategory]",
+                        "style": {
+                          "font-size": "11px",
+                          "font-weight": "700",
+                          "text-transform": "uppercase",
+                          "color": "#D55C19",
+                          "letter-spacing": "0.5px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "txtContent": "[$Title]",
+                        "style": {
+                          "font-size": "17px",
+                          "font-weight": "600",
+                          "color": "#211645",
+                          "margin": "4px 0 12px 0",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$EvStart]=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "When",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "=substring(toDateString([$EvStart]),0,10) + ', ' + replace(toLocaleTimeString([$EvStart]),':00 ',' ') + ' - ' + replace(toLocaleTimeString([$EvEnd]),':00 ',' ')",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if(([$EvLocation] + [$EvCampus])=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "Where",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "=[$EvLocation] + if([$EvCampus]=='','',if(indexOf([$EvLocation],[$EvCampus])>-1,'',' (' + [$EvCampus] + ')'))",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$EvFormat]=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "Format",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "[$EvFormat]",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$EvAudience]=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "For",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "[$EvAudience]",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if(([$EvOrganiser] + [$EvUnit])=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "Organiser",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "=[$EvOrganiser] + if([$EvUnit]=='','',', ' + [$EvUnit])",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$EvCost]=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "Cost",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "[$EvCost]",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$EvAccess]=='','none','flex')",
+                          "margin-bottom": "6px",
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        },
+                        "children": [
+                          {
+                            "elmType": "span",
+                            "txtContent": "Access",
+                            "style": {
+                              "min-width": "92px",
+                              "flex-shrink": "0",
+                              "color": "#605e5c",
+                              "font-weight": "600"
+                            }
+                          },
+                          {
+                            "elmType": "span",
+                            "txtContent": "[$EvAccess]",
+                            "style": {
+                              "color": "#201f1e"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "txtContent": "[$EvSummary]",
+                        "style": {
+                          "display": "=if([$EvSummary]=='','none','block')",
+                          "font-size": "13px",
+                          "color": "#323130",
+                          "margin": "10px 0",
+                          "padding-top": "10px",
+                          "border-top": "1px solid #edebe9",
+                          "width": "100%",
+                          "box-sizing": "border-box"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "padding-top": "8px",
+                          "border-top": "1px solid #edebe9",
+                          "width": "100%",
+                          "box-sizing": "border-box",
+                          "display": "flex",
+                          "flex-wrap": "wrap"
+                        },
+                        "children": [
+                          {
+                            "elmType": "a",
+                            "txtContent": "Register",
+                            "attributes": {
+                              "href": "[$EvRegister]",
+                              "target": "_blank"
+                            },
+                            "style": {
+                              "display": "=if([$EvRegister]=='','none','inline-block')",
+                              "margin-right": "14px",
+                              "font-weight": "600",
+                              "color": "#D55C19",
+                              "text-decoration": "none",
+                              "font-size": "13px"
+                            }
+                          },
+                          {
+                            "elmType": "a",
+                            "txtContent": "Join online",
+                            "attributes": {
+                              "href": "[$EvJoin]",
+                              "target": "_blank"
+                            },
+                            "style": {
+                              "display": "=if([$EvJoin]=='','none','inline-block')",
+                              "margin-right": "14px",
+                              "font-weight": "600",
+                              "color": "#D55C19",
+                              "text-decoration": "none",
+                              "font-size": "13px"
+                            }
+                          },
+                          {
+                            "elmType": "a",
+                            "txtContent": "More information",
+                            "attributes": {
+                              "href": "[$EvMore]",
+                              "target": "_blank"
+                            },
+                            "style": {
+                              "display": "=if([$EvMore]=='','none','inline-block')",
+                              "margin-right": "14px",
+                              "font-weight": "600",
+                              "color": "#D55C19",
+                              "text-decoration": "none",
+                              "font-size": "13px"
+                            }
+                          },
+                          {
+                            "elmType": "a",
+                            "txtContent": "Open event",
+                            "attributes": {
+                              "href": "[$EvLink]",
+                              "target": "_blank"
+                            },
+                            "style": {
+                              "display": "=if([$EvLink]=='','none','inline-block')",
+                              "margin-right": "14px",
+                              "font-weight": "600",
+                              "color": "#D55C19",
+                              "text-decoration": "none",
+                              "font-size": "13px"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "position": "relative",
+                      "height": "140px",
+                      "background-color": "#211645",
+                      "width": "100%",
+                      "align-self": "stretch"
+                    },
+                    "children": [
+                      {
+                        "elmType": "img",
+                        "attributes": {
+                          "src": "[$EvImage]"
+                        },
+                        "style": {
+                          "display": "=if([$EvImage]=='','none','block')",
+                          "width": "100%",
+                          "height": "140px",
+                          "object-fit": "cover",
+                          "min-width": "100%"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "position": "absolute",
+                          "left": "10px",
+                          "bottom": "10px",
+                          "background-color": "#211645",
+                          "color": "#ffffff",
+                          "border-radius": "4px",
+                          "padding": "4px 8px",
+                          "text-align": "center",
+                          "border-bottom": "3px solid #D55C19"
+                        },
+                        "children": [
+                          {
+                            "elmType": "div",
+                            "txtContent": "=getDate([$EvStart])",
+                            "style": {
+                              "font-size": "20px",
+                              "font-weight": "700",
+                              "line-height": "22px"
+                            }
+                          },
+                          {
+                            "elmType": "div",
+                            "txtContent": "=toUpperCase(substring('JanFebMarAprMayJunJulAugSepOctNovDec', getMonth([$EvStart])*3, getMonth([$EvStart])*3+3))",
+                            "style": {
+                              "font-size": "11px",
+                              "letter-spacing": "1px"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "padding": "10px 12px",
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "width": "100%",
+                      "box-sizing": "border-box",
+                      "align-self": "stretch"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "txtContent": "[$EvCategory]",
+                        "style": {
+                          "font-size": "11px",
+                          "font-weight": "700",
+                          "text-transform": "uppercase",
+                          "color": "#D55C19"
+                        }
+                      },
+                      {
+                        "elmType": "a",
+                        "txtContent": "[$Title]",
+                        "attributes": {
+                          "href": "[$EvLink]",
+                          "target": "_blank"
+                        },
+                        "style": {
+                          "font-size": "15px",
+                          "font-weight": "600",
+                          "color": "#211645",
+                          "text-decoration": "none",
+                          "margin": "4px 0 6px 0",
+                          "white-space": "normal"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "txtContent": "=substring(toDateString([$EvStart]),0,10) + ', ' + replace(toLocaleTimeString([$EvStart]),':00 ',' ')",
+                        "style": {
+                          "font-size": "12px",
+                          "color": "#323130"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "txtContent": "[$EvLocation]",
+                        "style": {
+                          "font-size": "12px",
+                          "color": "#605e5c",
+                          "white-space": "nowrap",
+                          "overflow": "hidden",
+                          "text-overflow": "ellipsis"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "Title": "All upcoming events",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Student key dates",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><And><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq><Eq><FieldRef Name=\"QuickView\" /><Value Type=\"Text\">Student key dates</Value></Eq></And></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Public holidays",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><And><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq><Eq><FieldRef Name=\"QuickView\" /><Value Type=\"Text\">Public holidays</Value></Eq></And></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Community and school dates",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><And><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq><Eq><FieldRef Name=\"QuickView\" /><Value Type=\"Text\">Community and school dates</Value></Eq></And></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Staff events",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><And><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq><Eq><FieldRef Name=\"QuickView\" /><Value Type=\"Text\">Staff events</Value></Eq></And></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Operational",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><And><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq><Eq><FieldRef Name=\"QuickView\" /><Value Type=\"Text\">Operational</Value></Eq></And></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "EvWhen",
+        "LinkTitle",
+        "QuickView",
+        "EvCampus",
+        "EvLocation"
+      ]
+    },
+    {
+      "Title": "Key dates board",
+      "DefaultView": false,
+      "ViewType2": "TILES",
+      "RowLimit": 60,
+      "ViewQuery": "<Where><Geq><FieldRef Name=\"EvEnd\" /><Value Type=\"DateTime\"><Today /></Value></Geq></Where><OrderBy><FieldRef Name=\"EvStart\" Ascending=\"TRUE\" /></OrderBy>",
+      "ViewFields": [
+        "LinkTitle",
+        "EvMon",
+        "EvDay",
+        "EvDow",
+        "EvWhen",
+        "EvCategory",
+        "EvLocation",
+        "EvCampus",
+        "EvStart",
+        "EvEnd"
+      ],
+      "CustomFormatter": {
+        "tileProps": {
+          "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+          "height": 138,
+          "width": 340,
+          "hideSelection": true,
+          "fillHorizontally": true,
+          "formatter": {
+            "elmType": "div",
+            "style": {
+              "width": "340px",
+              "height": "100%",
+              "box-sizing": "border-box",
+              "padding": "6px",
+              "overflow": "hidden"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "customRowAction": {
+                  "action": "defaultClick"
+                },
+                "style": {
+                  "display": "flex",
+                  "height": "100%",
+                  "background-color": "#ffffff",
+                  "border-radius": "14px",
+                  "overflow": "hidden",
+                  "box-shadow": "0 2px 6px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06)",
+                  "border": "1px solid #edebe9",
+                  "cursor": "pointer",
+                  "width": "100%"
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "width": "86px",
+                      "flex-shrink": "0",
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "align-items": "center",
+                      "background-color": "#faf9f8",
+                      "border-right": "1px solid #edebe9"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "width": "100%",
+                          "background-color": "=if([$EvCategory] == 'Academic and key dates', '#0F548C', if([$EvCategory] == 'Student events', '#0E7C86', if([$EvCategory] == 'Public holidays', '#C4314B', if([$EvCategory] == 'Community and external', '#1E7B34', if([$EvCategory] == 'Staff events and meetings', '#6B2C91', if([$EvCategory] == 'Professional development', '#B35C00', if([$EvCategory] == 'Social and wellbeing', '#C239B3', if([$EvCategory] == 'Operational', '#5C5A58', '#E35205'))))))))",
+                          "color": "#ffffff",
+                          "font-size": "12px",
+                          "font-weight": "700",
+                          "letter-spacing": "2px",
+                          "text-align": "center",
+                          "padding": "7px 0"
+                        },
+                        "txtContent": "[$EvMon]"
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "font-size": "36px",
+                          "font-weight": "800",
+                          "color": "#201f1e",
+                          "line-height": "1",
+                          "margin-top": "14px"
+                        },
+                        "txtContent": "[$EvDay]"
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "font-size": "11px",
+                          "font-weight": "600",
+                          "color": "#8a8886",
+                          "letter-spacing": "2px",
+                          "margin-top": "6px"
+                        },
+                        "txtContent": "[$EvDow]"
+                      }
+                    ]
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "flex": "1",
+                      "min-width": "0",
+                      "padding": "12px 14px",
+                      "display": "flex",
+                      "flex-direction": "column",
+                      "justify-content": "space-between"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "children": [
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "display": "flex",
+                              "align-items": "center",
+                              "justify-content": "space-between",
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "elmType": "span",
+                                "style": {
+                                  "font-size": "10.5px",
+                                  "font-weight": "700",
+                                  "text-transform": "uppercase",
+                                  "letter-spacing": ".6px",
+                                  "color": "=if([$EvCategory] == 'Academic and key dates', '#0F548C', if([$EvCategory] == 'Student events', '#0E7C86', if([$EvCategory] == 'Public holidays', '#C4314B', if([$EvCategory] == 'Community and external', '#1E7B34', if([$EvCategory] == 'Staff events and meetings', '#6B2C91', if([$EvCategory] == 'Professional development', '#B35C00', if([$EvCategory] == 'Social and wellbeing', '#C239B3', if([$EvCategory] == 'Operational', '#5C5A58', '#E35205'))))))))"
+                                },
+                                "txtContent": "=if([$EvCategory] == 'Academic and key dates', 'Academic & key dates', if([$EvCategory] == 'Student events', 'Student events', if([$EvCategory] == 'Public holidays', 'Public holiday', if([$EvCategory] == 'Community and external', 'Community & school', if([$EvCategory] == 'Staff events and meetings', 'Staff event', if([$EvCategory] == 'Professional development', 'Professional development', if([$EvCategory] == 'Social and wellbeing', 'Social & wellbeing', if([$EvCategory] == 'Operational', 'Operational', 'Event'))))))))"
+                              },
+                              {
+                                "elmType": "span",
+                                "style": {
+                                  "font-size": "10.5px",
+                                  "font-weight": "600",
+                                  "color": "#ffffff",
+                                  "background-color": "#E35205",
+                                  "border-radius": "10px",
+                                  "padding": "2px 8px",
+                                  "white-space": "nowrap"
+                                },
+                                "txtContent": "=if(Number([$EvStart]) <= Number(@now), 'On now', if(floor((Number([$EvStart]) - Number(@now)) / 86400000) < 1, 'Tomorrow', 'In ' + (floor((Number([$EvStart]) - Number(@now)) / 86400000) + 1) + ' days'))"
+                              }
+                            ]
+                          },
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "font-size": "15px",
+                              "font-weight": "600",
+                              "color": "#201f1e",
+                              "margin-top": "6px",
+                              "line-height": "1.3",
+                              "overflow": "hidden",
+                              "display": "-webkit-box",
+                              "-webkit-line-clamp": "2",
+                              "-webkit-box-orient": "vertical"
+                            },
+                            "txtContent": "[$Title]"
+                          }
+                        ]
+                      },
+                      {
+                        "elmType": "div",
+                        "children": [
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "display": "flex",
+                              "align-items": "center",
+                              "font-size": "12px",
+                              "color": "#484644"
+                            },
+                            "children": [
+                              {
+                                "elmType": "span",
+                                "attributes": {
+                                  "iconName": "Calendar"
+                                },
+                                "style": {
+                                  "margin-right": "6px",
+                                  "color": "#8a8886"
+                                }
+                              },
+                              {
+                                "elmType": "span",
+                                "style": {
+                                  "overflow": "hidden",
+                                  "text-overflow": "ellipsis",
+                                  "white-space": "nowrap"
+                                },
+                                "txtContent": "[$EvWhen]"
+                              }
+                            ]
+                          },
+                          {
+                            "elmType": "div",
+                            "style": {
+                              "display": "=if([$EvLocation] == '' && [$EvCampus] == '', 'none', 'flex')",
+                              "align-items": "center",
+                              "font-size": "12px",
+                              "color": "#605e5c",
+                              "margin-top": "3px"
+                            },
+                            "children": [
+                              {
+                                "elmType": "span",
+                                "attributes": {
+                                  "iconName": "MapPin"
+                                },
+                                "style": {
+                                  "margin-right": "6px",
+                                  "color": "#8a8886"
+                                }
+                              },
+                              {
+                                "elmType": "span",
+                                "style": {
+                                  "overflow": "hidden",
+                                  "text-overflow": "ellipsis",
+                                  "white-space": "nowrap"
+                                },
+                                "txtContent": "=if([$EvLocation] == '', [$EvCampus], [$EvLocation])"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

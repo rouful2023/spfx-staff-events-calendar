@@ -1,0 +1,360 @@
+{
+  "BaseTemplate": 106,
+  "ContentTypesEnabled": true,
+  "Description": "Shared internal staff calendar (test)",
+  "EnableAttachments": true,
+  "EnableModeration": true,
+  "EnableVersioning": true,
+  "MajorVersionLimit": 0,
+  "Title": "Staff Events Calendar",
+  "fields": [
+    {
+      "InternalName": "Title",
+      "Title": "Event title",
+      "Type": "Text",
+      "Required": true,
+      "Description": "Plain and descriptive, no all-caps (80 characters max)",
+      "MaxLength": 80
+    },
+    {
+      "InternalName": "Location",
+      "Title": "Room or location",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "Geolocation",
+      "Title": "Geolocation",
+      "Type": "Geolocation",
+      "Required": false
+    },
+    {
+      "InternalName": "EventDate",
+      "Title": "Start date and time",
+      "Type": "DateTime",
+      "Required": true,
+      "DefaultValue": "[today]"
+    },
+    {
+      "InternalName": "EndDate",
+      "Title": "End date and time",
+      "Type": "DateTime",
+      "Required": true,
+      "DefaultValue": "[today]"
+    },
+    {
+      "InternalName": "Description",
+      "Title": "Short description",
+      "Type": "Note",
+      "Required": false,
+      "Description": "What it is and why attend (about 300 characters)"
+    },
+    {
+      "InternalName": "fAllDayEvent",
+      "Title": "All Day Event",
+      "Type": "AllDayEvent",
+      "Required": false
+    },
+    {
+      "InternalName": "fRecurrence",
+      "Title": "Recurrence",
+      "Type": "Recurrence",
+      "Required": false,
+      "DefaultValue": "FALSE"
+    },
+    {
+      "InternalName": "ParticipantsPicker",
+      "Title": "Attendees",
+      "Type": "UserMulti",
+      "Required": false
+    },
+    {
+      "InternalName": "Category",
+      "Title": "Category",
+      "Type": "Choice",
+      "Required": true,
+      "Description": "Sets the colour and the reviewer",
+      "Choices": [
+        "Academic and key dates",
+        "Student events",
+        "Staff events and meetings",
+        "Professional development",
+        "Social and wellbeing",
+        "Public holidays",
+        "Operational",
+        "Community and external"
+      ]
+    },
+    {
+      "InternalName": "Facilities",
+      "Title": "Resources",
+      "Type": "Facilities",
+      "Required": false
+    },
+    {
+      "InternalName": "FreeBusy",
+      "Title": "Free/Busy",
+      "Type": "FreeBusy",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "Overbook",
+      "Title": "Check Double Booking",
+      "Type": "Overbook",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "BannerUrl",
+      "Title": "Image",
+      "Type": "URL",
+      "Required": false,
+      "Description": "Optional. Shown on event cards"
+    },
+    {
+      "InternalName": "BannerImageUrl",
+      "Title": "Banner Image URL",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "DeliveryMode",
+      "Title": "Delivery mode",
+      "Type": "Choice",
+      "Required": true,
+      "Choices": [
+        "In person",
+        "Online",
+        "Hybrid"
+      ],
+      "DefaultValue": "In person"
+    },
+    {
+      "InternalName": "Campus",
+      "Title": "Campus",
+      "Type": "Choice",
+      "Required": true,
+      "Choices": [
+        "Casuarina",
+        "Waterfront",
+        "Alice Springs",
+        "Palmerston",
+        "Katherine",
+        "Sydney",
+        "Melbourne",
+        "Online",
+        "All campuses"
+      ],
+      "FillInChoice": true
+    },
+    {
+      "InternalName": "Audience",
+      "Title": "Audience",
+      "Type": "MultiChoice",
+      "Required": true,
+      "Choices": [
+        "All staff",
+        "Academic staff",
+        "Professional staff",
+        "Students",
+        "External"
+      ]
+    },
+    {
+      "InternalName": "OrganisingUnit",
+      "Title": "Organising unit",
+      "Type": "Choice",
+      "Required": true,
+      "Choices": [
+        "Academic administration",
+        "Careers and employability",
+        "Communications",
+        "Human resources",
+        "Information technology",
+        "Facilities",
+        "Faculty of Science and Technology",
+        "VET trades",
+        "Marketing and engagement"
+      ],
+      "FillInChoice": true
+    },
+    {
+      "InternalName": "OrganiserContact",
+      "Title": "Organiser or contact",
+      "Type": "User",
+      "Required": true
+    },
+    {
+      "InternalName": "RegistrationRequired",
+      "Title": "Registration required",
+      "Type": "Boolean",
+      "Required": false,
+      "DefaultValue": "0"
+    },
+    {
+      "InternalName": "RegistrationLink",
+      "Title": "Registration link",
+      "Type": "URL",
+      "Required": false
+    },
+    {
+      "InternalName": "RegistrationCloses",
+      "Title": "Registration closes",
+      "Type": "DateTime",
+      "Required": false
+    },
+    {
+      "InternalName": "OnlineMeetingLink",
+      "Title": "Online meeting link",
+      "Type": "URL",
+      "Required": false
+    },
+    {
+      "InternalName": "EventCost",
+      "Title": "Cost",
+      "Type": "Text",
+      "Required": false,
+      "Description": "Leave blank if free",
+      "MaxLength": 100
+    },
+    {
+      "InternalName": "AccessibilityInfo",
+      "Title": "Accessibility information",
+      "Type": "Note",
+      "Required": false
+    },
+    {
+      "InternalName": "MoreInfo",
+      "Title": "More information",
+      "Type": "URL",
+      "Required": false
+    },
+    {
+      "InternalName": "RepeatsNote",
+      "Title": "Repeats",
+      "Type": "Text",
+      "Required": false,
+      "MaxLength": 255
+    },
+    {
+      "InternalName": "ApprovalSent",
+      "Title": "Approval sent",
+      "Type": "Boolean",
+      "Required": false,
+      "DefaultValue": "0"
+    }
+  ],
+  "views": [
+    {
+      "Title": "All Events",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"EventDate\" /></OrderBy>",
+      "ViewFields": [
+        "fRecurrence",
+        "WorkspaceLink",
+        "LinkTitle",
+        "Location",
+        "EventDate",
+        "EndDate",
+        "fAllDayEvent"
+      ]
+    },
+    {
+      "Title": "Calendar",
+      "DefaultView": true,
+      "RowLimit": 2147483647,
+      "ViewQuery": "<Where><DateRangesOverlap><FieldRef Name=\"EventDate\" /><FieldRef Name=\"EndDate\" /><FieldRef Name=\"RecurrenceID\" /><Value Type=\"DateTime\"><Month /></Value></DateRangesOverlap></Where>",
+      "ViewFields": [
+        "EventDate",
+        "EndDate",
+        "fRecurrence",
+        "EventType",
+        "WorkspaceLink",
+        "Title",
+        "Location",
+        "Description",
+        "Workspace",
+        "MasterSeriesItemID",
+        "fAllDayEvent",
+        "_ModerationStatus"
+      ]
+    },
+    {
+      "Title": "Current Events",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<Where><DateRangesOverlap><FieldRef Name=\"EventDate\" /><FieldRef Name=\"EndDate\" /><FieldRef Name=\"RecurrenceID\" /><Value Type=\"DateTime\"><Now /></Value></DateRangesOverlap></Where><OrderBy><FieldRef Name=\"EventDate\" /></OrderBy>",
+      "ViewFields": [
+        "fRecurrence",
+        "WorkspaceLink",
+        "LinkTitle",
+        "Location",
+        "EventDate",
+        "EndDate",
+        "fAllDayEvent"
+      ]
+    },
+    {
+      "Title": "My submissions",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<GroupBy><FieldRef Name=\"_ModerationStatus\" Ascending=\"FALSE\" /></GroupBy>",
+      "ViewFields": [
+        "DocIcon",
+        "LinkTitle",
+        "Modified",
+        "Editor",
+        "_ModerationStatus",
+        "_ModerationComments"
+      ]
+    },
+    {
+      "Title": "Approve/reject Items",
+      "DefaultView": false,
+      "RowLimit": 30,
+      "ViewQuery": "<GroupBy><FieldRef Name=\"_ModerationStatus\" Ascending=\"FALSE\" /></GroupBy>",
+      "ViewFields": [
+        "DocIcon",
+        "LinkTitle",
+        "Modified",
+        "Author",
+        "Editor",
+        "_ModerationStatus",
+        "_ModerationComments"
+      ]
+    },
+    {
+      "Title": "Upcoming (agenda)",
+      "DefaultView": false,
+      "RowLimit": 100,
+      "ViewQuery": "<OrderBy><FieldRef Name=\"EventDate\" Ascending=\"TRUE\" /></OrderBy><Where><Geq><FieldRef Name=\"EndDate\" /><Value Type=\"DateTime\"><Today /></Value></Geq></Where>",
+      "ViewFields": [
+        "EventDate",
+        "LinkTitle",
+        "Category",
+        "DeliveryMode",
+        "Campus",
+        "Location",
+        "Audience",
+        "OrganisingUnit",
+        "_ModerationStatus"
+      ]
+    },
+    {
+      "Title": "By category",
+      "DefaultView": false,
+      "RowLimit": 100,
+      "ViewQuery": "<GroupBy Collapse=\"FALSE\" GroupLimit=\"30\"><FieldRef Name=\"Category\" /></GroupBy><OrderBy><FieldRef Name=\"EventDate\" Ascending=\"TRUE\" /></OrderBy><Where><Geq><FieldRef Name=\"EndDate\" /><Value Type=\"DateTime\"><Today /></Value></Geq></Where>",
+      "ViewFields": [
+        "EventDate",
+        "LinkTitle",
+        "Campus",
+        "DeliveryMode",
+        "Audience"
+      ]
+    }
+  ]
+}
