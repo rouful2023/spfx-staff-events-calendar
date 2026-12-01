@@ -1,0 +1,134 @@
+{
+  "page": "Bulk-import-events.aspx",
+  "title": "Bulk import events",
+  "controls": [
+    {
+      "zone": 1,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "Text",
+      "text": "Add several events at once\nFill in the Excel template and upload it here. The system reads every row and creates the events for you. Each event goes to a reviewer for approval before it appears on the Staff Events page.\nSteps\n\nClick Download template below and open the file in Excel.\nOn the Events tab, enter one event per row. The How to use tab has an example. Use the dropdowns for Category, Format, Campus, Organising unit and All day, and don't rename the columns or the Events tab.\nSave the file with a new name (for example your team and today's date), then click Upload "
+    },
+    {
+      "zone": 2,
+      "section": 1,
+      "sectionFactor": 6,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Button",
+      "webPartId": "0f087d7f-520e-42b7-89c0-496aaf979d58",
+      "properties": {
+        "alignment": "Left",
+        "minimumLayoutWidth": 1,
+        "isDynamicWidthEnabled": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "label": "⬇ Download template"
+        },
+        "imageSources": {},
+        "links": {
+          "linkUrl": "/sites/<site>/SiteAssets/Bulk-event-import-template.xlsx"
+        }
+      }
+    },
+    {
+      "zone": 2,
+      "section": 2,
+      "sectionFactor": 6,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Button",
+      "webPartId": "0f087d7f-520e-42b7-89c0-496aaf979d58",
+      "properties": {
+        "alignment": "Left",
+        "minimumLayoutWidth": 1,
+        "isDynamicWidthEnabled": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "label": "⇪ Upload your Excel file"
+        },
+        "imageSources": {},
+        "links": {
+          "linkUrl": "/sites/<site>/Event%20Import%20Files/Forms/AllItems.aspx"
+        }
+      }
+    },
+    {
+      "zone": 3,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "Text",
+      "text": "Import statusRows waiting to be imported, or that couldn't be imported, show here with the reason in the Import message column. Successfully imported rows move to Import history."
+    },
+    {
+      "zone": 4,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "List",
+      "webPartId": "f92bf067-bc19-489e-a556-7fe95f508720",
+      "properties": {
+        "isDocumentLibrary": false,
+        "selectedListId": "<BULK_EVENT_IMPORT_LIST_ID>",
+        "selectedListUrl": "/sites/<site>/Lists/Bulk Event Import",
+        "webRelativeListUrl": "/Lists/Bulk Event Import",
+        "webpartHeightKey": 4,
+        "selectedViewId": "<VIEW_ID:Bulk Event Import/import status>",
+        "hideCommandBar": false,
+        "filterBy": {},
+        "isListOrLibraryHidden": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "listTitle": "Import sheet"
+        },
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 5,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "Text",
+      "text": "Template columnsColumn (in this order)What to enterExampleEvent nameRequiredCDU Open DayStartRequired. Date and time, day/month/year14/08/2027 10:00 AMEndOptional. Leave blank for a 1-hour event14/08/2027 2:00 PMAll dayYes or NoNoLocationOptionalCasuarina campusCategoryMust match one of the options belowStudent eventsFormatIn person, Online or HybridIn personCampusOptional, must match an optionCasuarinaAudienceSeparate with ;Students; All staffOrganising unitOptional, must match an optionMarketing and engagementDescriptionOptionalCampus tours and course adviceRegistration linkOptional web addr"
+    },
+    {
+      "zone": 6,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Button",
+      "webPartId": "0f087d7f-520e-42b7-89c0-496aaf979d58",
+      "properties": {
+        "alignment": "Left",
+        "minimumLayoutWidth": 1,
+        "isDynamicWidthEnabled": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "label": "← Back to Staff Events"
+        },
+        "imageSources": {},
+        "links": {
+          "linkUrl": "/sites/<site>/SitePages/Staff-Events.aspx"
+        }
+      }
+    },
+    {
+      "type": "Other",
+      "controlType": 0
+    }
+  ]
+}

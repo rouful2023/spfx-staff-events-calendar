@@ -1,0 +1,647 @@
+{
+  "page": "Staff-Events.aspx",
+  "title": "TAFE Events",
+  "controls": [
+    {
+      "zone": 1,
+      "section": 1,
+      "sectionFactor": 0,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Banner",
+      "webPartId": "cbe7b0a9-3504-44dd-a3a3-0e5cacd07788",
+      "properties": {
+        "title": "TAFE Events",
+        "imageSourceType": 2,
+        "layoutType": "FullWidthImage",
+        "textAlignment": "Left",
+        "showTopicHeader": true,
+        "showPublishDate": true,
+        "topicHeader": "Shared internal staff calendar",
+        "enableGradientEffect": true,
+        "authors": [],
+        "authorByline": [],
+        "isFullWidth": true,
+        "isDecorative": true,
+        "customContentDropSupport": "externallink",
+        "htmlTitle": "<h1 class=\"headingSpacingAbove headingSpacingBelow\"><span class=\"fontSizeBannerTitle\">TAFE Events</span></h1>",
+        "showTimeToRead": true,
+        "encodedImage": "B8K*7G2zy8xHSeWU",
+        "contentProvider": "Hubble",
+        "stockMediaId": "0170803d-120e-47d8-b02a-05d699fe6f4a",
+        "imgHeight": 2880,
+        "imgWidth": 5120,
+        "headingLevel": 1
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {
+          "imageSource": "https://cdn.hubblecontent.osi.office.net/m365content/publish/0170803d-120e-47d8-b02a-05d699fe6f4a/969507226.jpg"
+        },
+        "links": {},
+        "customMetadata": {
+          "imageSource": {
+            "width": "5120",
+            "height": "2880"
+          }
+        }
+      }
+    },
+    {
+      "zone": 2,
+      "section": 1,
+      "sectionFactor": 8,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Events",
+      "webPartId": "20745d7d-8581-4a6c-bf26-68279bc123fc",
+      "properties": {
+        "selectedListId": "<STAFF_EVENTS_CALENDAR_LIST_ID>",
+        "selectedCategory": "",
+        "dateRangeOption": 0,
+        "startDate": "",
+        "endDate": "",
+        "isOnSeeAllPage": false,
+        "audienceTarget": false,
+        "showImage": true,
+        "dataSource": 7,
+        "layout": "Filmstrip",
+        "maxItemsPerPage": 5,
+        "sites": [],
+        "isTitleEnabled": true,
+        "titleHTML": "<h2 class=\"headingSpacingAbove headingSpacingBelow lineHeight1_4\"><span class=\"fontSizeXLarge\">Upcoming events</span></h2>",
+        "layoutId": "FilmStrip",
+        "dataProviderId": "Event",
+        "webId": "<WEB_ID>",
+        "siteId": "<SITE_ID>",
+        "showCardMotion": true
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "title": "Upcoming events"
+        },
+        "imageSources": {},
+        "links": {
+          "baseUrl": "/sites/<site>"
+        },
+        "componentDependencies": {
+          "layoutComponentId": "8ac0c53c-e8d0-4e3e-87d0-7449eb0d4027"
+        }
+      }
+    },
+    {
+      "zone": 2,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Button",
+      "webPartId": "0f087d7f-520e-42b7-89c0-496aaf979d58",
+      "properties": {
+        "alignment": "Center",
+        "minimumLayoutWidth": 1,
+        "isDynamicWidthEnabled": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "label": "+ Submit an event"
+        },
+        "imageSources": {},
+        "links": {
+          "linkUrl": "/sites/<site>/Lists/Staff%20Events%20Calendar/NewForm.aspx"
+        }
+      }
+    },
+    {
+      "zone": 2,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 2,
+      "type": "WebPart",
+      "title": "Button",
+      "webPartId": "0f087d7f-520e-42b7-89c0-496aaf979d58",
+      "properties": {
+        "alignment": "Center",
+        "minimumLayoutWidth": 1,
+        "isDynamicWidthEnabled": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "label": "⇪ Bulk import events"
+        },
+        "imageSources": {},
+        "links": {
+          "linkUrl": "/sites/<site>/SitePages/Bulk-import-events.aspx"
+        }
+      }
+    },
+    {
+      "zone": 2,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 3,
+      "type": "WebPart",
+      "title": "World clock",
+      "webPartId": "81b57906-cbed-4bb1-9823-2e3314f46f28",
+      "properties": {
+        "webPartTitle": "",
+        "timeFormat": "hm",
+        "dateFormat": "mmm dd, yyyy",
+        "isSpecifyDateTimeFormats": false,
+        "shouldShowDayOfWeek": true,
+        "clockItems": [
+          {
+            "location": "Darwin CBD, Darwin, NT",
+            "useManualConfiguration": false,
+            "displayedLocation": "Darwin CBD, Darwin, NT",
+            "isTimezoneResolved": true,
+            "manualConfiguredTimezoneId": "AUS Central Standard Time",
+            "ianaTimeZoneId": "Australia/Darwin"
+          },
+          {
+            "location": "Alice Springs, NT",
+            "useManualConfiguration": false,
+            "displayedLocation": "Alice Springs, NT",
+            "isTimezoneResolved": true,
+            "manualConfiguredTimezoneId": "AUS Central Standard Time",
+            "ianaTimeZoneId": "Australia/Darwin"
+          },
+          {
+            "location": "Sydney, NSW",
+            "useManualConfiguration": false,
+            "displayedLocation": "Sydney, NSW",
+            "isTimezoneResolved": true,
+            "manualConfiguredTimezoneId": "AUS Eastern Standard Time",
+            "ianaTimeZoneId": "Australia/Sydney"
+          },
+          {
+            "location": "Melbourne, VIC",
+            "useManualConfiguration": false,
+            "displayedLocation": "Melbourne, VIC",
+            "isTimezoneResolved": true,
+            "manualConfiguredTimezoneId": "",
+            "ianaTimeZoneId": "Australia/Melbourne"
+          }
+        ],
+        "isTitleEnabled": true
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 3,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "Text",
+      "text": "Key datesPick a category on the left to see its upcoming dates. Click it again to show everything."
+    },
+    {
+      "zone": 4,
+      "section": 1,
+      "sectionFactor": 4,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Key date categories",
+      "webPartId": "f92bf067-bc19-489e-a556-7fe95f508720",
+      "properties": {
+        "isDocumentLibrary": false,
+        "selectedListId": "<KEY_DATE_CATEGORIES_LIST_ID>",
+        "selectedListUrl": "/sites/<site>/Lists/Key date categories",
+        "webRelativeListUrl": "/Lists/Key date categories",
+        "webpartHeightKey": 1,
+        "selectedViewId": "<VIEW_ID:Key date categories/All Items>",
+        "hideCommandBar": true,
+        "showDefaultDocumentLibrary": false,
+        "isListOrLibraryHidden": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "listTitle": "Browse by category"
+        },
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 4,
+      "section": 2,
+      "sectionFactor": 8,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Key dates board",
+      "webPartId": "f92bf067-bc19-489e-a556-7fe95f508720",
+      "properties": {
+        "isDocumentLibrary": false,
+        "selectedListId": "<STAFF_EVENTS_FEED_LIST_ID>",
+        "selectedListUrl": "/sites/<site>/Lists/Staff Events Feed",
+        "webRelativeListUrl": "/Lists/Staff Events Feed",
+        "webpartHeightKey": 1,
+        "selectedViewId": "<VIEW_ID:Staff Events Feed/Key dates board>",
+        "hideCommandBar": true,
+        "showDefaultDocumentLibrary": false,
+        "isListOrLibraryHidden": false,
+        "showFilterByControl": true,
+        "selectedTargetFieldId": "EvCategory"
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {
+          "listTitle": "Upcoming key dates"
+        },
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 5,
+      "section": 1,
+      "sectionFactor": 8,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "List",
+      "webPartId": "f92bf067-bc19-489e-a556-7fe95f508720",
+      "properties": {
+        "isDocumentLibrary": false,
+        "selectedListId": "<STAFF_EVENTS_FEED_LIST_ID>",
+        "selectedListUrl": "/sites/<site>/Lists/Staff Events Feed",
+        "webRelativeListUrl": "/Lists/Staff Events Feed",
+        "webpartHeightKey": 4,
+        "selectedViewId": "<VIEW_ID:Staff Events Feed/cards view>",
+        "hideCommandBar": true,
+        "showDefaultDocumentLibrary": false,
+        "isListOrLibraryHidden": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 5,
+      "section": 1,
+      "sectionFactor": 8,
+      "controlIndex": 2,
+      "type": "WebPart",
+      "title": "EventsFeed",
+      "webPartId": "a1a24f13-da8b-45b4-b484-6b6f97bddfdf",
+      "properties": {
+        "title": "Events",
+        "layout": "agenda",
+        "height": "720px",
+        "marqueeDirection": "vertical",
+        "selectedCalendars": [
+          {
+            "id": "<STAFF_EVENTS_CALENDAR_LIST_ID>",
+            "name": "Staff Events Calendar",
+            "siteOrGroupId": "<tenant>.sharepoint.com,<SITE_ID>,<WEB_ID>",
+            "siteOrGpoupName": "Staff Calendar Test (placement project)",
+            "siteUrl": "https://<tenant>.sharepoint.com/sites/<site>",
+            "type": "sharepoint",
+            "canEdit": true,
+            "color": "red"
+          }
+        ],
+        "maxEvents": 20,
+        "refreshIntervalMinutes": 5,
+        "headlineLines": 1,
+        "descriptionLines": 2,
+        "allowDrag": false,
+        "showDescription": true,
+        "showMeta": true,
+        "showLocation": true,
+        "showOrganizer": false,
+        "showFilters": true
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "Microsoft Forms",
+      "webPartId": "b19b3b9e-8d13-4fec-a93c-401a091c0707",
+      "properties": {
+        "formURL": "",
+        "inputURL": "",
+        "formTitle": "",
+        "formDesignPageURL": "",
+        "minimumLayoutWidth": 22,
+        "displayType": 1,
+        "allowShowResult": true
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 2,
+      "type": "Text",
+      "text": "Next up: NT School Holidays"
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 3,
+      "type": "WebPart",
+      "title": "Countdown timer",
+      "webPartId": "62cac389-787f-495d-beca-e11786162ef4",
+      "properties": {
+        "showButton": false,
+        "countDirection": "COUNT_DOWN",
+        "dateDisplay": "DAY_HOUR_MINUTE_SECOND",
+        "buttonText": "",
+        "buttonURL": "",
+        "backgroundImage": {
+          "focalPosition": {
+            "x": 50,
+            "y": 50
+          },
+          "zoomRatio": 1,
+          "stockMediaId": "a0502977-c02d-4a55-9d08-b87d4da0cd59",
+          "contentProvider": "Hubble",
+          "widthFactor": 1.502439024390244,
+          "webId": "<WEB_ID>"
+        },
+        "backgroundOverlay": {
+          "color": "#000000",
+          "opacity": 70,
+          "useLightText": true
+        },
+        "countDate": "2026-12-27T14:30:00Z",
+        "description": "To be confirmed"
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "imageSources": {
+          "backgroundImage.url": "https://cdn.hubblecontent.osi.office.net/m365content/publish/a0502977-c02d-4a55-9d08-b87d4da0cd59/919197868.jpg"
+        },
+        "links": {},
+        "searchablePlainTexts": {
+          "title": "NT School Holidays"
+        }
+      }
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 4,
+      "type": "Text",
+      "text": "Where: To be confirmed"
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 5,
+      "type": "WebPart",
+      "title": "Image",
+      "webPartId": "d1d91016-032f-456d-98a4-721247c305e8",
+      "properties": {
+        "imageSourceType": 2,
+        "captionText": "",
+        "altText": "",
+        "linkUrl": "",
+        "overlayText": "",
+        "fileName": "2658470729-VSS-Program.jpg",
+        "siteId": "<SITE_ID>",
+        "webId": "<WEB_ID>",
+        "listId": "<SITE_PAGES_LIST_ID>",
+        "uniqueId": "<PAGE_UNIQUE_ID>",
+        "overlayTextStyles": {
+          "textColor": "light",
+          "isBold": false,
+          "isItalic": false,
+          "textBoxColor": "dark",
+          "textBoxOpacity": 0.54,
+          "overlayColor": "light",
+          "overlayTransparency": 0
+        },
+        "minimumLayoutWidth": 1,
+        "isStretchEnabled": false,
+        "customContentDropSupport": "externallink",
+        "isOverlayTextVisible": true,
+        "imgHeight": 440,
+        "imgWidth": 766,
+        "resizeCoefficient": 1,
+        "alignment": "Center",
+        "fixAspectRatio": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {
+          "imageSource": "/sites/<site>/SiteAssets/SitePages/Staff-Events/2658470729-VSS-Program.jpg"
+        },
+        "links": {},
+        "customMetadata": {
+          "imageSource": {
+            "siteid": "<SITE_ID>",
+            "webid": "<WEB_ID>",
+            "listid": "<SITE_PAGES_LIST_ID>",
+            "uniqueid": "<PAGE_UNIQUE_ID>",
+            "width": "766",
+            "height": "440"
+          }
+        }
+      }
+    },
+    {
+      "zone": 5,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 6,
+      "type": "Text",
+      "text": "Calendar viewsMonth calendarUpcoming listEvents by categoryMy submissionsApprove or reject events (reviewers)New events are reviewed before they appear."
+    },
+    {
+      "zone": 6,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 1,
+      "type": "Text",
+      "text": "More ways to see what's onThe same events in other layouts. Drag cards in the grid to reorder them."
+    },
+    {
+      "zone": 6,
+      "section": 1,
+      "sectionFactor": 12,
+      "controlIndex": 2,
+      "type": "WebPart",
+      "title": "EventsFeed",
+      "webPartId": "a1a24f13-da8b-45b4-b484-6b6f97bddfdf",
+      "properties": {
+        "title": "Featured events",
+        "marqueeDirection": "vertical",
+        "selectedCalendars": [
+          {
+            "id": "<STAFF_EVENTS_CALENDAR_LIST_ID>",
+            "name": "Staff Events Calendar",
+            "siteOrGroupId": "<tenant>.sharepoint.com,<SITE_ID>,<WEB_ID>",
+            "siteOrGpoupName": "Staff Calendar Test (placement project)",
+            "siteUrl": "https://<tenant>.sharepoint.com/sites/<site>",
+            "type": "sharepoint",
+            "canEdit": true,
+            "color": "red"
+          }
+        ],
+        "refreshIntervalMinutes": 5,
+        "headlineLines": 2,
+        "descriptionLines": 2,
+        "showDescription": true,
+        "showMeta": true,
+        "showLocation": true,
+        "showOrganizer": true,
+        "showFilters": true,
+        "layout": "carousel",
+        "height": "420px",
+        "maxEvents": 8,
+        "allowDrag": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 7,
+      "section": 1,
+      "sectionFactor": 8,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "EventsFeed",
+      "webPartId": "a1a24f13-da8b-45b4-b484-6b6f97bddfdf",
+      "properties": {
+        "title": "This month",
+        "marqueeDirection": "vertical",
+        "selectedCalendars": [
+          {
+            "id": "<STAFF_EVENTS_CALENDAR_LIST_ID>",
+            "name": "Staff Events Calendar",
+            "siteOrGroupId": "<tenant>.sharepoint.com,<SITE_ID>,<WEB_ID>",
+            "siteOrGpoupName": "Staff Calendar Test (placement project)",
+            "siteUrl": "https://<tenant>.sharepoint.com/sites/<site>",
+            "type": "sharepoint",
+            "canEdit": true,
+            "color": "red"
+          }
+        ],
+        "refreshIntervalMinutes": 5,
+        "headlineLines": 2,
+        "descriptionLines": 2,
+        "showDescription": true,
+        "showMeta": true,
+        "showLocation": true,
+        "showOrganizer": true,
+        "showFilters": true,
+        "layout": "grid",
+        "height": "100%",
+        "maxEvents": 9,
+        "allowDrag": true
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "zone": 7,
+      "section": 2,
+      "sectionFactor": 4,
+      "controlIndex": 1,
+      "type": "WebPart",
+      "title": "EventsFeed",
+      "webPartId": "a1a24f13-da8b-45b4-b484-6b6f97bddfdf",
+      "properties": {
+        "title": "At a glance",
+        "marqueeDirection": "vertical",
+        "selectedCalendars": [
+          {
+            "id": "<STAFF_EVENTS_CALENDAR_LIST_ID>",
+            "name": "Staff Events Calendar",
+            "siteOrGroupId": "<tenant>.sharepoint.com,<SITE_ID>,<WEB_ID>",
+            "siteOrGpoupName": "Staff Calendar Test (placement project)",
+            "siteUrl": "https://<tenant>.sharepoint.com/sites/<site>",
+            "type": "sharepoint",
+            "canEdit": true,
+            "color": "red"
+          }
+        ],
+        "refreshIntervalMinutes": 5,
+        "headlineLines": 2,
+        "descriptionLines": 2,
+        "showDescription": true,
+        "showMeta": true,
+        "showLocation": true,
+        "showOrganizer": true,
+        "showFilters": false,
+        "layout": "compactList",
+        "height": "100%",
+        "maxEvents": 8,
+        "allowDrag": false
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    },
+    {
+      "type": "Other",
+      "controlType": 0
+    },
+    {
+      "type": "WebPart",
+      "properties": {
+        "zoneBackground": {
+          "468e21bf-fdee-4e03-a9eb-8cd5fc244634": {
+            "type": "gradient",
+            "gradient": "radial-gradient(69.39% 77.31% at 0% 0%, rgba(213, 92, 25, 0.16) 0%, rgba(213, 92, 25, 0) 100%),\n      radial-gradient(35.88% 35.88% at 30.21% 100%, rgba(160, 207, 235, 0.55) 0%, rgba(232, 243, 239, 0) 100%),\n      radial-gradient(22.92% 72.43% at 87.24% 100%, #EEECF3 0%, rgba(238, 236, 243, 0) 100%),\n      radial-gradient(28.78% 50% at 78.78% 0%, #F9DCCB 0%, rgba(249, 220, 203, 0) 100%),\n      radial-gradient(62.37% 197.12% at 100% 50%, #A0CFEB 0%, rgba(232, 243, 239, 0) 100%),\n      linear-gradient(0deg, #F7F8FB, #F7F8FB)",
+            "useLightText": false,
+            "overlay": {
+              "color": "#FFFFFF",
+              "opacity": 0
+            }
+          }
+        }
+      },
+      "serverProcessedContent": {
+        "htmlStrings": {},
+        "searchablePlainTexts": {},
+        "imageSources": {},
+        "links": {}
+      }
+    }
+  ]
+}
