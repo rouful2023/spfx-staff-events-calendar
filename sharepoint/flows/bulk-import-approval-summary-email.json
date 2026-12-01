@@ -1,0 +1,99 @@
+{
+  "displayName": "Staff Events - bulk import approval summary email",
+  "state": "Started",
+  "connectors": [
+    "SharePoint",
+    "Office 365 Outlook"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Hour",
+          "interval": "1",
+          "startTime": "2026-11-27T00:30:00.000Z"
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Hour",
+          "interval": "1",
+          "startTime": "2026-11-27T00:30:00.000Z"
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<BULK_EVENT_IMPORT_LIST_ID>')/items?$filter=ImportStatus eq 'Imported' and Modified ge datetime'@{addHours(utcNow(),-1)}'&$select=Title,StartDateTime&$orderby=StartDateTime&$top=500",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Condition": {
+        "actions": {
+          "Send_an_email_(V2)": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "emailMessage/To": "<reviewer-1-email>;<reviewer-2-email>",
+                "emailMessage/Subject": "@{length(body('Send_an_HTTP_request_to_SharePoint')?['value'])} new event(s) from Bulk Event Import are waiting for approval",
+                "emailMessage/Body": "<p class=\"editor-paragraph\">Hi, @{length(body('Send_an_HTTP_request_to_SharePoint')?['value'])} event(s) were added through Bulk Event Import in the last hour and are waiting for approval. Nothing appears on the Staff Events page until it is approved. Review and approve them here: https://<tenant>.sharepoint.com/sites/<site>/Lists/Staff%20Events%20Calendar/mod-view.aspx (tick the events, then Approve/Reject &gt; Approved). This is an automatic message from the Staff Events calendar.</p>",
+                "emailMessage/Importance": "Normal"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                "connectionName": "shared_office365",
+                "operationId": "SendEmailV2"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@{if(greater(length(body('Send_an_HTTP_request_to_SharePoint')?['value']),0),'yes','no')}",
+                "yes"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      }
+    }
+  }
+}

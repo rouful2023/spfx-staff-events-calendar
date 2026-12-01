@@ -1,0 +1,177 @@
+{
+  "displayName": "Staff Events - approval, image and notifications",
+  "state": "Started",
+  "connectors": [
+    "SharePoint",
+    "SharePoint",
+    "Standard approvals"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_created_or_modified": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "table": "<STAFF_EVENTS_CALENDAR_LIST_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnUpdatedItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Compose": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@{if(empty(body('Send_an_HTTP_request_to_SharePoint')?['BannerUrl']), concat('https://<tenant>.sharepoint.com/sites/<site>/SiteAssets/EventImages/', coalesce(json('{\"Academic and key dates\":\"academic\",\"Student events\":\"student\",\"Staff events and meetings\":\"staff\",\"Professional development\":\"professional-development\",\"Social and wellbeing\":\"social\",\"Operational\":\"operational\",\"Community and external\":\"community\"}')?[coalesce(body('Send_an_HTTP_request_to_SharePoint')?['Category'],'none')], 'staff'), '-', string(rand(1,4)), '.jpg'), body('Send_an_HTTP_request_to_SharePoint')?['BannerUrl']?['Url'])}"
+      },
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items(@{triggerBody()?['ID']})?$select=Id,Title,EventDate,EndDate,Location,Category,ApprovalSent,OData__ModerationStatus,BannerUrl,Author/Title,Author/EMail&$expand=Author",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Condition": {
+        "actions": {
+          "Send_an_HTTP_request_to_SharePoint_1": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items(@{triggerBody()?['ID']})/ValidateUpdateListItem",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata",
+                  "Content-Type": "application/json;odata=nometadata"
+                },
+                "parameters/body": "{\"formValues\":[{\"FieldName\":\"ApprovalSent\",\"FieldValue\":\"1\"},{\"FieldName\":\"BannerUrl\",\"FieldValue\":\"@{outputs('Compose')}, Event image\"}],\"bNewDocumentUpdate\":false}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Start_and_wait_for_an_approval": {
+            "runAfter": {
+              "Send_an_HTTP_request_to_SharePoint_1": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnectionWebhook",
+            "inputs": {
+              "parameters": {
+                "approvalType": "Basic",
+                "WebhookApprovalCreationInput/title": "Staff calendar event to review: @{body('Send_an_HTTP_request_to_SharePoint')?['Title']}",
+                "WebhookApprovalCreationInput/assignedTo": "<reviewer-1-email>;<reviewer-2-email>",
+                "WebhookApprovalCreationInput/details": "A staff calendar event was submitted or changed and needs your review. **When:** @{convertFromUtc(body('Send_an_HTTP_request_to_SharePoint')?['EventDate'],'AUS Central Standard Time','ddd d MMM yyyy, h:mm tt')} to @{convertFromUtc(body('Send_an_HTTP_request_to_SharePoint')?['EndDate'],'AUS Central Standard Time','ddd d MMM yyyy, h:mm tt')} (Darwin time). **Where:** @{body('Send_an_HTTP_request_to_SharePoint')?['Location']}. **Category:** @{body('Send_an_HTTP_request_to_SharePoint')?['Category']}. **Submitted by:** @{body('Send_an_HTTP_request_to_SharePoint')?['Author']?['Title']}. Approve to publish it on the staff calendar, or reject with a comment to send it back.",
+                "WebhookApprovalCreationInput/itemLink": "https://<tenant>.sharepoint.com/sites/<site>/Lists/Staff%20Events%20Calendar/DispForm.aspx?ID=@{triggerBody()?['ID']}",
+                "WebhookApprovalCreationInput/itemLinkDescription": "Open the event",
+                "WebhookApprovalCreationInput/enableNotifications": true,
+                "WebhookApprovalCreationInput/enableReassignment": true
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                "connectionName": "shared_approvals",
+                "operationId": "StartAndWaitForAnApproval"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Send_an_HTTP_request_to_SharePoint_2": {
+            "runAfter": {
+              "Start_and_wait_for_an_approval": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items(@{triggerBody()?['ID']})/ValidateUpdateListItem",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata",
+                  "Content-Type": "application/json;odata=nometadata"
+                },
+                "parameters/body": "@{string(setProperty(setProperty(json('{}'),'formValues',createArray(setProperty(setProperty(json('{}'),'FieldName','_ModerationStatus'),'FieldValue',if(equals(body('Start_and_wait_for_an_approval')?['outcome'],'Approve'),'0','1')),setProperty(setProperty(json('{}'),'FieldName','_ModerationComments'),'FieldValue',coalesce(first(body('Start_and_wait_for_an_approval')?['responses'])?['comments'],'')),setProperty(setProperty(json('{}'),'FieldName','ApprovalSent'),'FieldValue','0'))),'bNewDocumentUpdate',false))}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Compose": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@{if(and(equals(body('Send_an_HTTP_request_to_SharePoint')?['OData__ModerationStatus'],2),not(equals(body('Send_an_HTTP_request_to_SharePoint')?['ApprovalSent'],true))),'yes','no')}",
+                "yes"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "displayName": "Staff Events - import events from uploaded Excel file",
+  "state": "Started",
+  "connectors": [
+    "SharePoint",
+    "Excel Online (Business)"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_a_file_is_created_(properties_only)": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "table": "<EVENT_IMPORT_FILES_LIBRARY_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnNewFileItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/v2.0/drives/<EVENT_IMPORT_FILES_DRIVE_ID>/root:/@{encodeUriComponent(triggerBody()?['{FilenameWithExtension}'])}?$select=id,name"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "List_rows_present_in_a_table": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "source": "groups/<M365_GROUP_ID>",
+            "drive": "<EVENT_IMPORT_FILES_DRIVE_ID>",
+            "file": "@{body('Send_an_HTTP_request_to_SharePoint')?['id']}",
+            "table": "Events",
+            "dateTimeFormat": "ISO 8601"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "runtimeConfiguration": {
+          "paginationPolicy": {
+            "minimumItemCount": 2000
+          }
+        }
+      },
+      "Apply_to_each": {
+        "foreach": "@body('List_rows_present_in_a_table')?['value']",
+        "actions": {
+          "Send_an_HTTP_request_to_SharePoint_1": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+                "parameters/method": "POST",
+                "parameters/uri": "@{if(empty(coalesce(items('Apply_to_each')?['Event name'],'')),'_api/contextinfo','_api/web/lists(guid''<BULK_EVENT_IMPORT_LIST_ID>'')/items')}",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata",
+                  "Content-Type": "application/json;odata=nometadata"
+                },
+                "parameters/body": "@{if(empty(coalesce(items('Apply_to_each')?['Event name'],'')),'',string(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(json('{}'),'Title',coalesce(items('Apply_to_each')?['Event name'],'')),'StartDateTime',convertToUtc(formatDateTime(if(empty(coalesce(items('Apply_to_each')?['Start'],'')),'2000-01-01T00:00:00',items('Apply_to_each')?['Start']),'yyyy-MM-ddTHH:mm:ss'),'AUS Central Standard Time')),'EndDateTime',convertToUtc(formatDateTime(if(empty(coalesce(items('Apply_to_each')?['End'],'')),if(empty(coalesce(items('Apply_to_each')?['Start'],'')),'2000-01-01T00:00:00',items('Apply_to_each')?['Start']),items('Apply_to_each')?['End']),'yyyy-MM-ddTHH:mm:ss'),'AUS Central Standard Time')),'AllDay',equals(toLower(string(coalesce(items('Apply_to_each')?['All day'],''))),'yes')),'EvLocation',coalesce(items('Apply_to_each')?['Location'],'')),'EvCategory',coalesce(items('Apply_to_each')?['Category'],'')),'EvFormat',coalesce(items('Apply_to_each')?['Format'],'')),'EvCampus',coalesce(items('Apply_to_each')?['Campus'],'')),'EvAudience',coalesce(items('Apply_to_each')?['Audience'],'')),'EvUnit',coalesce(items('Apply_to_each')?['Organising unit'],'')),'EvDescription',coalesce(items('Apply_to_each')?['Description'],'')),'EvRegister',coalesce(items('Apply_to_each')?['Registration link'],'')),'EvMore',coalesce(items('Apply_to_each')?['More info link'],'')),'ImportStatus','New')))}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "List_rows_present_in_a_table": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 20
+          }
+        }
+      }
+    },
+    "outputs": {}
+  }
+}

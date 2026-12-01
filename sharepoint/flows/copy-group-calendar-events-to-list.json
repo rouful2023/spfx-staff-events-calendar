@@ -1,0 +1,121 @@
+{
+  "displayName": "Staff Events - copy group calendar events to list",
+  "state": "Started",
+  "connectors": [
+    "Office 365 Groups",
+    "SharePoint"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_there_is_a_new_event": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "groupId": "<M365_GROUP_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365groups",
+            "connectionName": "shared_office365groups",
+            "operationId": "OnNewEvent"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {
+          "Send_an_HTTP_request_V2": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/ensureuser",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=nometadata"
+            },
+            "parameters/body": "{\"logonName\":\"i:0#.f|membership|@{body('Send_an_HTTP_request_V2')?['organizer']?['emailAddress']?['address']}\"}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_V2": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/groups/<M365_GROUP_ID>/events/@{triggerOutputs()?['body/id']}?$select=subject,bodyPreview,start,end,location,organizer,isOnlineMeeting,onlineMeeting,isAllDay",
+            "Method": "GET",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365groups",
+            "connectionName": "shared_office365groups",
+            "operationId": "HttpRequestV2"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_1": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items",
+            "parameters/headers": {
+              "Accept": "application/json;odata=verbose",
+              "Content-Type": "application/json;odata=verbose"
+            },
+            "parameters/body": "@{string(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(json('{\"__metadata\":{\"type\":\"SP.Data.Staff_x0020_Events_x0020_CalendarListItem\"}}'),'Title',coalesce(body('Send_an_HTTP_request_V2')?['subject'],'(untitled event)')),'EventDate',if(equals(body('Send_an_HTTP_request_V2')?['isAllDay'],true), concat(substring(body('Send_an_HTTP_request_V2')?['start']?['dateTime'],0,10),'T00:00:00Z'), concat(substring(body('Send_an_HTTP_request_V2')?['start']?['dateTime'],0,19),'Z'))),'EndDate',if(equals(body('Send_an_HTTP_request_V2')?['isAllDay'],true), concat(substring(addMinutes(body('Send_an_HTTP_request_V2')?['end']?['dateTime'],-1,'yyyy-MM-ddTHH:mm:ss'),0,10),'T14:29:00Z'), concat(substring(body('Send_an_HTTP_request_V2')?['end']?['dateTime'],0,19),'Z'))),'fAllDayEvent',equals(body('Send_an_HTTP_request_V2')?['isAllDay'],true)),'Location',coalesce(body('Send_an_HTTP_request_V2')?['location']?['displayName'],'')),'Description',coalesce(body('Send_an_HTTP_request_V2')?['bodyPreview'],'')),'Category','Staff events and meetings'),'DeliveryMode',if(equals(body('Send_an_HTTP_request_V2')?['isOnlineMeeting'],true), if(empty(body('Send_an_HTTP_request_V2')?['location']?['displayName']),'Online','Hybrid'), 'In person')),'Campus',if(and(equals(body('Send_an_HTTP_request_V2')?['isOnlineMeeting'],true), empty(body('Send_an_HTTP_request_V2')?['location']?['displayName'])),'Online','All campuses')),'Audience',json('{\"__metadata\":{\"type\":\"Collection(Edm.String)\"},\"results\":[\"All staff\"]}')),'OrganisingUnit','Group calendar (Outlook/Teams)'),'OrganiserContactId',body('Send_an_HTTP_request_to_SharePoint')?['Id']),'OnlineMeetingLink',if(empty(body('Send_an_HTTP_request_V2')?['onlineMeeting']?['joinUrl']), null, setProperty(setProperty(json('{\"__metadata\":{\"type\":\"SP.FieldUrlValue\"}}'),'Url',body('Send_an_HTTP_request_V2')?['onlineMeeting']?['joinUrl']),'Description','Join online meeting'))))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "outputs": {},
+    "description": ""
+  }
+}

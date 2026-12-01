@@ -1,0 +1,122 @@
+{
+  "displayName": "Staff Events - sync event cards list",
+  "state": "Started",
+  "connectors": [
+    "SharePoint"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_created_or_modified": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "table": "<STAFF_EVENTS_CALENDAR_LIST_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnUpdatedItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items?$filter=Id eq @{triggerOutputs()?['body/ID']}&$expand=FieldValuesAsText",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_1": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_FEED_LIST_ID>')/items?$filter=SourceId eq @{triggerOutputs()?['body/ID']}&$select=Id",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_2": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "@{if(and(not(empty(body('Send_an_HTTP_request_to_SharePoint')?['value'])),equals(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['OData__ModerationStatus'],0)),concat('_api/web/lists(guid''<STAFF_EVENTS_FEED_LIST_ID>'')/items',if(not(empty(body('Send_an_HTTP_request_to_SharePoint_1')?['value'])),concat('(',string(first(body('Send_an_HTTP_request_to_SharePoint_1')?['value'])?['Id']),')'),'')),if(not(empty(body('Send_an_HTTP_request_to_SharePoint_1')?['value'])),concat('_api/web/lists(guid''<STAFF_EVENTS_FEED_LIST_ID>'')/items',concat('(',string(first(body('Send_an_HTTP_request_to_SharePoint_1')?['value'])?['Id']),')')),'_api/contextinfo'))}",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=nometadata",
+              "IF-MATCH": "*",
+              "X-HTTP-Method": "@{if(not(empty(body('Send_an_HTTP_request_to_SharePoint_1')?['value'])),if(and(not(empty(body('Send_an_HTTP_request_to_SharePoint')?['value'])),equals(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['OData__ModerationStatus'],0)),'MERGE','DELETE'),'POST')}"
+            },
+            "parameters/body": "@{if(and(not(empty(body('Send_an_HTTP_request_to_SharePoint')?['value'])),equals(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['OData__ModerationStatus'],0)),string(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(json('{}'),'Title',first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Title']),'EvStart',first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['EventDate']),'EvEnd',first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['EndDate']),'EvLocation',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Location'],'')),'EvCategory',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Category'],'')),'EvFormat',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['DeliveryMode'],'')),'EvCampus',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Campus'],'')),'EvAudience',join(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Audience'],createArray()),', ')),'EvOrganiser',coalesce(triggerOutputs()?['body/OrganiserContact/DisplayName'],'')),'EvUnit',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['OrganisingUnit'],'')),'EvCost',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['EventCost'],'')),'EvAccess',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['FieldValuesAsText']?['AccessibilityInfo'],'')),'EvSummary',if(greater(length(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['FieldValuesAsText']?['Description'],'')),400),concat(substring(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['FieldValuesAsText']?['Description'],''),0,397),'...'),coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['FieldValuesAsText']?['Description'],''))),'EvImage',if(contains(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['BannerUrl']?['Url'],''),'<tenant>.sharepoint.com'),coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['BannerUrl']?['Url'],''),'')),'EvRegister',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['RegistrationLink']?['Url'],'')),'EvJoin',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['OnlineMeetingLink']?['Url'],'')),'EvMore',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['MoreInfo']?['Url'],'')),'EvLink',concat('https://<tenant>.sharepoint.com/sites/<site>/Lists/Staff%20Events%20Calendar/DispForm.aspx?ID=',string(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Id']))),'SourceId',first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Id'])),'')}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "outputs": {}
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "displayName": "Staff Events - remove deleted events from cards list",
+  "state": "Started",
+  "connectors": [
+    "SharePoint"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_deleted": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "table": "<STAFF_EVENTS_CALENDAR_LIST_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnDeletedItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_FEED_LIST_ID>')/items?$filter=SourceId eq @{triggerOutputs()?['body/ID']}&$select=Id",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_1": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "@{if(empty(body('Send_an_HTTP_request_to_SharePoint')?['value']),'_api/contextinfo',concat('_api/web/lists(guid''<STAFF_EVENTS_FEED_LIST_ID>'')/items(',string(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Id']),')'))}",
+            "parameters/headers": {
+              "IF-MATCH": "*",
+              "X-HTTP-Method": "@{if(empty(body('Send_an_HTTP_request_to_SharePoint')?['value']),'POST','DELETE')}"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "outputs": {}
+  }
+}

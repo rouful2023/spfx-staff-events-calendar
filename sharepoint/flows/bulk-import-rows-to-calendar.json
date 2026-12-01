@@ -1,0 +1,101 @@
+{
+  "displayName": "Staff Events - bulk import rows to calendar",
+  "state": "Started",
+  "connectors": [
+    "SharePoint"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_created": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "table": "<BULK_EVENT_IMPORT_LIST_ID>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnNewItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=nometadata"
+            },
+            "parameters/body": "@{string(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(setProperty(json('{}'),'Title',triggerBody()?['Title']),'EventDate',if(equals(triggerBody()?['AllDay'],true),concat(convertFromUtc(triggerBody()?['StartDateTime'],'AUS Central Standard Time','yyyy-MM-dd'),'T00:00:00Z'),triggerBody()?['StartDateTime'])),'EndDate',if(equals(triggerBody()?['AllDay'],true),concat(convertFromUtc(coalesce(triggerBody()?['EndDateTime'],triggerBody()?['StartDateTime']),'AUS Central Standard Time','yyyy-MM-dd'),'T14:29:00Z'),coalesce(triggerBody()?['EndDateTime'],addHours(triggerBody()?['StartDateTime'],1)))),'fAllDayEvent',equals(triggerBody()?['AllDay'],true)),'Location',coalesce(triggerBody()?['EvLocation'],'')),'Category',coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external')),'DeliveryMode',triggerBody()?['EvFormat']?['Value']),'Campus',triggerBody()?['EvCampus']?['Value']),'OrganisingUnit',triggerBody()?['EvUnit']?['Value']),'Audience',if(empty(coalesce(triggerBody()?['EvAudience'],'')),createArray('All staff'),split(replace(replace(triggerBody()?['EvAudience'],'; ',';'),' ;',';'),';'))),'Description',concat('<p>',replace(coalesce(triggerBody()?['EvDescription'],''),decodeUriComponent('%0A'),'<br>'),'</p><p>Added through Bulk Event Import by ',coalesce(triggerBody()?['Author']?['DisplayName'],'a staff member'),'.</p>')),'RegistrationLink',if(empty(coalesce(triggerBody()?['EvRegister'],'')),null,setProperty(setProperty(json('{}'),'Url',triggerBody()?['EvRegister']),'Description',triggerBody()?['EvRegister']))),'MoreInfo',if(empty(coalesce(triggerBody()?['EvMore'],'')),null,setProperty(setProperty(json('{}'),'Url',triggerBody()?['EvMore']),'Description',triggerBody()?['EvMore']))),'ApprovalSent',true),'BannerUrl',setProperty(setProperty(json('{}'),'Url',concat('https://<tenant>.sharepoint.com/sites/<site>/SiteAssets/EventImages/',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Academic and key dates'),'academic',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Student events'),'student',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Staff events and meetings'),'staff',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Professional development'),'professional-development',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Social and wellbeing'),'social',if(equals(coalesce(triggerBody()?['EvCategory']?['Value'],'Community and external'),'Operational'),'operational','community')))))),'-',string(add(mod(int(triggerBody()?['ID']),3),1)),'.jpg')),'Description','Event image')))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_1": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/lists(guid'<BULK_EVENT_IMPORT_LIST_ID>')/items(@{triggerBody()?['ID']})",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=nometadata",
+              "IF-MATCH": "*",
+              "X-HTTP-Method": "MERGE"
+            },
+            "parameters/body": "@{if(equals(outputs('Send_an_HTTP_request_to_SharePoint')?['statusCode'],201),string(setProperty(setProperty(setProperty(json('{}'),'ImportStatus','Imported'),'ImportedEventId',body('Send_an_HTTP_request_to_SharePoint')?['Id']),'ImportMessage','Added to the calendar as a pending event')),string(setProperty(setProperty(json('{}'),'ImportStatus','Error'),'ImportMessage','Could not import. Check the Start/End dates and Category, then add the row again.')))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "outputs": {}
+  }
+}

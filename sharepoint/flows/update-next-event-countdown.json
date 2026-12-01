@@ -1,0 +1,221 @@
+{
+  "displayName": "Staff Events - update next-event countdown",
+  "state": "Started",
+  "connectors": [
+    "SharePoint"
+  ],
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Hour",
+          "interval": "1",
+          "startTime": "2026-11-24T00:30:00.000Z"
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Hour",
+          "interval": "1",
+          "startTime": "2026-11-24T00:30:00.000Z"
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request_to_SharePoint": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items?$select=Title,EventDate,Location&$filter=EventDate ge datetime'@{utcNow()}' and OData__ModerationStatus eq 0&$orderby=EventDate asc&$top=1",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_1": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/sitepages/pages(2)?$select=CanvasContent1",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Select": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@json(body('Send_an_HTTP_request_to_SharePoint_1')?['CanvasContent1'])",
+          "select": "@if(equals(item()?['id'],'a0d5c766-f9d4-474c-8883-baeb19af6df3'),setProperty(item(),'webPartData',setProperty(setProperty(item()?['webPartData'],'properties',setProperty(setProperty(item()?['webPartData']?['properties'],'countDate',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['EventDate'],item()?['webPartData']?['properties']?['countDate'])),'description',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Location'],'To be confirmed'))),'serverProcessedContent',setProperty(item()?['webPartData']?['serverProcessedContent'],'searchablePlainTexts',setProperty(coalesce(item()?['webPartData']?['serverProcessedContent']?['searchablePlainTexts'],json('{}')),'title',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Title'],'No upcoming events'))))),if(equals(item()?['id'],'7a1c0e01-5c3b-4e2a-9b11-c0de0000a001'),setProperty(item(),'innerHTML',concat('<h3 style=\"text-align:center;\">Next up: ',replace(replace(replace(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Title'],'No upcoming events'),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</h3>')),if(equals(item()?['id'],'7a1c0e01-5c3b-4e2a-9b11-c0de0000a002'),setProperty(item(),'innerHTML',concat('<p style=\"text-align:center;\"><strong>Where:</strong> ',replace(replace(replace(coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Location'],'To be confirmed'),'&','&amp;'),'<','&lt;'),'>','&gt;'),'</p>')),item())))"
+        }
+      },
+      "Condition": {
+        "actions": {
+          "Terminate": {
+            "type": "Terminate",
+            "inputs": {
+              "runStatus": "Succeeded"
+            }
+          }
+        },
+        "runAfter": {
+          "Select": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@{if(and(or(empty(body('Send_an_HTTP_request_to_SharePoint')?['value']),contains(body('Send_an_HTTP_request_to_SharePoint_1')?['CanvasContent1'],concat('\"countDate\":\"',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['EventDate'],''),'\"'))),contains(body('Send_an_HTTP_request_to_SharePoint_1')?['CanvasContent1'],concat('\"title\":\"',coalesce(first(body('Send_an_HTTP_request_to_SharePoint')?['value'])?['Title'],'No upcoming events'),'\"'))),'same','changed')}",
+                "same"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Send_an_HTTP_request_to_SharePoint_2": {
+        "runAfter": {
+          "Condition": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/sitepages/pages(2)/checkoutpage",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_3": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint_2": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/sitepages/pages(2)/savepageasdraft",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata",
+              "Content-Type": "application/json;odata=nometadata"
+            },
+            "parameters/body": "@{string(setProperty(json('{}'),'CanvasContent1',string(body('Select'))))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_4": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint_3": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/sitepages/pages(2)/publish",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_HTTP_request_to_SharePoint_5": {
+        "runAfter": {
+          "Send_an_HTTP_request_to_SharePoint_4": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/getfilebyserverrelativeurl('/sites/<site>/SitePages/Staff-Events.aspx')/approve(comment='Next-event-countdown-auto-update')",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    }
+  }
+}
