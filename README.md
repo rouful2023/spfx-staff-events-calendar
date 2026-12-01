@@ -4,6 +4,36 @@ A shared internal staff calendar concept built on SharePoint Online for a work-e
 
 The page is built around an extended version of the PnP **Events Feed** web part (`react-events` sample). I added a **hover details card**: rest the pointer on an event and a card opens with the full event details.
 
+## Screenshots
+
+**Staff Events page.** The banner, the upcoming events strip, the Submit an event and Bulk import buttons, and a world clock for the CDU campuses.
+
+![Staff Events page](docs/screenshots/01-staff-events-page.png)
+
+**Key dates dashboard.** Pick a category on the left and the upcoming key dates on the right filter to match. Each tile shows the date, the category and how many days are left.
+
+![Key dates dashboard](docs/screenshots/02-key-dates-dashboard.png)
+
+**Events feed and countdown.** Event cards with photos, plus a live countdown to the next event.
+
+![Events feed and countdown](docs/screenshots/03-events-feed-and-countdown.png)
+
+**Hover details card.** Rest the pointer on an event and the full details open beside it.
+
+![Hover details card](sample3.jpg)
+
+**Agenda with a date filter.** Filter the agenda by this week, the next two weeks, this month, this quarter or a custom range.
+
+![Agenda with date filter](sample2.jpg)
+
+**More layouts.** The same events in a carousel, a drag-to-reorder grid and a compact list.
+
+![More layouts](sample4.jpg)
+
+**Calendar month view.** The SharePoint list calendar that every approved event lands in.
+
+![Calendar month view](docs/screenshots/04-calendar-month-view.png)
+
 ## What I built
 
 ### 1. Hover details card (new web part feature)
