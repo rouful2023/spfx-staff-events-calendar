@@ -157,7 +157,47 @@
           ]
         },
         "else": {
-          "actions": {}
+          "actions": {
+            "Condition_reset_approval_flag": {
+              "actions": {
+                "Reset_approval_sent_on_approved_item": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://<tenant>.sharepoint.com/sites/<site>",
+                      "parameters/method": "POST",
+                      "parameters/uri": "_api/web/lists(guid'<STAFF_EVENTS_CALENDAR_LIST_ID>')/items(@{triggerBody()?['ID']})/ValidateUpdateListItem",
+                      "parameters/headers": {
+                        "Accept": "application/json;odata=nometadata",
+                        "Content-Type": "application/json;odata=nometadata"
+                      },
+                      "parameters/body": "{\"formValues\":[{\"FieldName\":\"ApprovalSent\",\"FieldValue\":\"0\"},{\"FieldName\":\"_ModerationStatus\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":false}"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline-1",
+                      "operationId": "HttpRequest"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@{if(and(equals(body('Send_an_HTTP_request_to_SharePoint')?['OData__ModerationStatus'],0),equals(body('Send_an_HTTP_request_to_SharePoint')?['ApprovalSent'],true)),'yes','no')}",
+                      "yes"
+                    ]
+                  }
+                ]
+              },
+              "type": "If"
+            }
+          }
         },
         "expression": {
           "and": [
