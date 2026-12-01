@@ -56,7 +56,7 @@ An Events list with the submission fields defined in the project brief:
 | Event title (80 characters max) | Text | Yes |
 | Start / end date and time | Date and time | Yes |
 | Short description | Multiple lines | Yes |
-| Category | Choice (7 categories) | Yes |
+| Category | Choice (8 categories) | Yes |
 | Delivery mode | In person / Online / Hybrid | Yes |
 | Campus | Choice | Yes |
 | Audience | Multi-choice | Yes |
@@ -66,7 +66,7 @@ An Events list with the submission fields defined in the project brief:
 | Online meeting link, cost, accessibility information, more information, repeats | Various | No |
 | Image | Link | No |
 
-The categories are Academic and key dates, Student events, Staff events and meetings, Professional development, Social and wellbeing, Operational, and Community and external.
+The categories are Academic and key dates, Student events, Staff events and meetings, Professional development, Social and wellbeing, Public holidays, Operational, and Community and external.
 
 **Content approval** is turned on. A new submission stays hidden from staff until a reviewer approves it, and reviewers can reject it with a comment. The list has these views:
 
@@ -89,6 +89,12 @@ A SharePoint communication-style page with:
 - a countdown to the next major event
 - a **Submit an event** button and links to the calendar views
 - a "More ways to see what's on" section with carousel, drag-to-reorder grid and compact list layouts
+
+### 4. Automations and the Key dates dashboard
+
+Eight Power Automate flows run the calendar behind the scenes: approvals, keeping the event cards list in sync, bulk import from an Excel template, copying Outlook and Teams meetings from the group calendar, an hourly summary email and the next-event countdown. The Key dates dashboard lets staff pick a category and see its upcoming dates.
+
+The list settings, calculated columns, view formatters, page layouts and flow definitions are exported in [`sharepoint/`](sharepoint), with site-specific values replaced by placeholders. [`docs/SETUP.md`](docs/SETUP.md) walks through rebuilding them.
 
 ## Running it locally
 
@@ -125,7 +131,7 @@ The web part needs these Microsoft Graph permissions, approved in the SharePoint
 
 This project extends the [PnP `react-events` sample](https://github.com/pnp/sp-dev-fx-webparts/tree/main/samples/react-events) by [João Mendes](https://github.com/joaojmendes), licensed under MIT. The original sample README is kept in [`docs/PNP-SAMPLE-README.md`](docs/PNP-SAMPLE-README.md).
 
-My additions are the hover details card, the web part setting, and the SharePoint list, approval and page design for the staff calendar concept.
+My additions are the hover details card, the web part setting, and the SharePoint lists, approval, Power Automate flows, Key dates dashboard and page design for the staff calendar concept.
 
 **Author:** MD Rouful Alam Majumder, Master of Cyber Security student at Charles Darwin University. Work-experience placement project, November 2026.
 
